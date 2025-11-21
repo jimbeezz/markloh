@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Эффект фонаря</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #000;
+            height: 100vh;
+            overflow: hidden;
+            cursor: none;
+            position: relative;
+        }
+
+        .text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 120px;
+            font-weight: bold;
+            color: #000;
+            z-index: 2;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            pointer-events: none;
+        }
+
+        .light-effect {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(
+                circle at center,
+                rgba(255, 255, 255, 1) 0px,
+                rgba(255, 255, 255, 0.9) 50px,
+                rgba(255, 255, 255, 0.4) 150px,
+                transparent 300px
+            );
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .light-effect.active {
+            opacity: 1;
+        }
+
+        .magic-image {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 10vw;
+            height: 10vw;
+            object-fit: cover;
+            filter: brightness(0);
+            transition: filter 0.5s ease;
+            border-radius: 5px;
+            z-index: 3;
+        }
+
+        .magic-image:hover {
+            filter: brightness(1);
+        }
+    </style>
+</head>
+<body>
+    <div class="text">ТЫ ЛОХ</div>
+    <div class="light-effect" id="light"></div>
+    <img src="./dec128a0-75df-4970-a66a-b08f4277cb93.jpg" alt="Картинка" class="magic-image">
+
+    <script>
+        const light = document.getElementById('light');
+        let isLightOn = false;
+        
+        // Включение/выключение фонаря по клику
+        document.addEventListener('click', () => {
+            isLightOn = !isLightOn;
+            light.classList.toggle('active', isLightOn);
+        });
+
+        // Движение фонаря за курсором
+        document.addEventListener('mousemove', (e) => {
+            if (isLightOn) {
+                const x = e.clientX;
+                const y = e.clientY;
+                
+                light.style.background = `
+                    radial-gradient(
+                        circle at ${x}px ${y}px,
+                        rgba(255, 255, 255, 1) 0px,
+                        rgba(255, 255, 255, 0.9) 40px,
+                        rgba(255, 255, 255, 0.3) 100px,
+                        transparent 200px
+                    )
+                `;
+            }
+        });
+
+        // Скрываем курсор
+        document.body.style.cursor = 'none';
+    </script>
+</body>
+</html>
